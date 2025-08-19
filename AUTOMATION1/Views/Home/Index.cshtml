@@ -1,0 +1,100 @@
+﻿@using AUTOMATION1.Models
+@model List<TaskItem>
+@{
+    ViewBag.Title = "My Tasks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var msg = TempData["Msg"];
+    var err = TempData["Error"];
+    var users = ViewBag.AllUsers as List<string> ?? new();
+}
+
+@if (msg != null)
+{
+    <div class="alert alert-success">@msg</div>
+}
+@if (err != null)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+<div class="row">
+    <div class="col-lg-5">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Assign a Task (Message)</h5>
+                <form method="post" asp-action="Create">
+                    <div class="mb-3">
+                        <label class="form-label">Assign to (username)</label>
+                        <input class="form-control" name="toUser" list="userlist" required />
+                        <datalist id="userlist">
+                            @foreach (var u in users)
+                            {
+                                <option value="@u"></option>
+                            }
+                        </datalist>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" name="message" rows="3" required></textarea>
+                    </div>
+                    <button class="btn btn-primary">Send Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title mb-3">Tasks (Mine sent/received)</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Message</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in Model)
+                            {
+                                var statusClass = t.Status switch
+                                {
+                                    TaskStatus.Done => "green",
+                                    TaskStatus.InProgress => "yellow",
+                                    _ => "red"
+                                };
+                                <tr>
+                                    <td><span class="status-dot @statusClass" title="@t.Status"></span></td>
+                                    <td>@t.Message</td>
+                                    <td>@t.FromUser</td>
+                                    <td>@t.ToUser</td>
+                                    <td>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>
+                                        <form method="post" asp-action="UpdateStatus" class="d-flex gap-1">
+                                            <input type="hidden" name="id" value="@t.Id" />
+                                            <select class="form-select form-select-sm" name="status">
+                                                <option value="@((int)TaskStatus.New)" selected="@(t.Status == TaskStatus.New)">New</option>
+                                                <option value="@((int)TaskStatus.InProgress)" selected="@(t.Status == TaskStatus.InProgress)">In Progress</option>
+                                                <option value="@((int)TaskStatus.Done)" selected="@(t.Status == TaskStatus.Done)">Done</option>
+                                            </select>
+                                            <button class="btn btn-sm btn-outline-primary" type="submit">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                @if (!Model.Any())
+                {
+                    <div class="text-muted">No tasks yet. Assign one with the form on the left.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

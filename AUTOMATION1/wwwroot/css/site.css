@@ -1,0 +1,21 @@
+.status-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.1);
+    vertical-align: middle;
+}
+
+    .status-dot.red {
+        background: #e74c3c;
+    }
+    /* New */
+    .status-dot.yellow {
+        background: #f1c40f;
+    }
+    /* InProgress */
+    .status-dot.green {
+        background: #2ecc71;
+    }
+/* Done */

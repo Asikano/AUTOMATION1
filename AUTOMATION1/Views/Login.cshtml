@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <h3 class="mb-3">Login</h3>
+        @if (ViewBag.Msg != null)
+        {
+            <div class="alert alert-success">@ViewBag.Msg</div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input class="form-control" name="username" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input class="form-control" name="password" type="password" required />
+            </div>
+            <button class="btn btn-primary">Sign in</button>
+            <a class="btn btn-link" asp-controller="Auth" asp-action="Register">Create account</a>
+        </form>
+    </div>
+</div>
